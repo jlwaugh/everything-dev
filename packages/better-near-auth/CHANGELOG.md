@@ -1,5 +1,16 @@
 # better-near-auth
 
+## 2.0.0-rc.13
+
+### Minor Changes
+
+- 44ab49f: New `better-near-auth/crypto` subpath: the canonical sealed-box cipher home (HKDF-SHA256 → AES-256-GCM) — `createSealedBox` (the `iv.ciphertext` base64url string framing), `createSealedByteBox` (raw bytes, iv transported separately), the base64 codecs, and the existing `encryptPrivateKey`/`decryptPrivateKey` (unchanged signatures, wire formats, and relayer default salt) move here from `src/utils.ts` (#1853). `isUniqueViolation` is now exported from the main entry.
+
+### Patch Changes
+
+- 5cfa844: Close out the comment audit's excuse-class swallows (#1781): each empty catch that justified silent degradation now either narrows to its expected failure (ENOENT-class prior-content reads, ESRCH reaps, ERR_SERVER_NOT_RUNNING probe closes, SyntaxError body parses, MODULE_NOT_FOUND tsc probes) or converts to a named, logged tolerance — an unreadable `.env` warns before the default-database fallback, the source-diff probe failure lands in the deploy notes instead of vanishing, bundle-cache write failures log through the spine, build-cache writes and records warn through `onWarn`, orphan adoption / pid-registry unregister (force and graceful paths) / childPids updates report their reason, and test teardown kills and reaps report failures instead of vanishing (the kill paths narrow to ESRCH where a dead target is the expected outcome; reapers warn on any failure). `getNearAtoms` validates each atom's value shape instead of a blind double cast, `verifyPublishedBoot` tolerates only Error-class (data) failures while programmer errors propagate, and the instance purge drops globalThis slots via `Reflect.deleteProperty` with the expectation recorded.
+- ef8dc74: Warn at boot when the ephemeral relayer is underfunded (#1737): next to the existing "Fund this account" line, a best-effort balance probe logs `Relayer <accountId> (<network>) holds 0.0000Ⓝ — gasless relays will fail until it is funded` when the balance is below 0.05Ⓝ. The probe is advisory — RPC failures never block boot. `/near/relayer-info` now returns `whitelistedContracts` so the auth plugin's relayer panel can render the relay policy, not just the balance.
+
 ## 2.0.0-rc.12
 
 ### Patch Changes
